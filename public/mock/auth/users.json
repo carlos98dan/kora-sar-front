@@ -1,26 +1,47 @@
 [
   {
-    "email": "camila.torres@korasar.co",
-    "password": "KoraSAR2026",
-    "firstName": "Camila",
-    "lastName": "Torres",
-    "role": "admin",
-    "token": "mock-token-camila-torres"
-  },
-  {
-    "email": "mateo.ruiz@korasar.co",
-    "password": "UserKora2026",
-    "firstName": "Mateo",
-    "lastName": "Ruiz",
-    "role": "user",
-    "token": "mock-token-mateo-ruiz"
-  },
-  {
     "email": "laura.gomez@korasar.co",
     "password": "SuperKora2026",
     "firstName": "Laura",
     "lastName": "Gómez",
     "role": "super_admin",
+    "organizationId": "kora",
     "token": "mock-token-laura-gomez"
+  },
+  {
+    "email": "valeria.ortiz@colegiohorizonte.co",
+    "password": "AdminHorizonte2026",
+    "firstName": "Valeria",
+    "lastName": "Ortiz",
+    "role": "admin",
+    "organizationId": "colegio-horizonte",
+    "token": "mock-token-valeria-ortiz"
+  },
+  {
+    "email": "tomas.reyes@colegiohorizonte.co",
+    "password": "UserHorizonte2026",
+    "firstName": "Tomás",
+    "lastName": "Reyes",
+    "role": "user",
+    "organizationId": "colegio-horizonte",
+    "token": "mock-token-tomas-reyes"
+  },
+  {
+    "email": "daniel.herrera@andesdeportivo.co",
+    "password": "AdminAndes2026",
+    "firstName": "Daniel",
+    "lastName": "Herrera",
+    "role": "admin",
+    "organizationId": "andes-deportivo",
+    "token": "mock-token-daniel-herrera"
+  },
+  {
+    "email": "paula.quintero@andesdeportivo.co",
+    "password": "UserAndes2026",
+    "firstName": "Paula",
+    "lastName": "Quintero",
+    "role": "user",
+    "organizationId": "andes-deportivo",
+    "token": "mock-token-paula-quintero"
   }
 ]

@@ -27,7 +27,12 @@ export const login = async (credentials: LoginCredentials): Promise<LoginRespons
 
   return {
     token: user.token,
-    user: { firstName: user.firstName, lastName: user.lastName, role: user.role },
+    user: {
+      firstName: user.firstName,
+      lastName: user.lastName,
+      role: user.role,
+      organizationId: user.organizationId,
+    },
   };
 };
 
