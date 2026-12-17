@@ -30,4 +30,3 @@ export interface MockUser extends AuthUser {
 
 export type AuthMode = "login" | "forgot";
 
-export type AuthStage = "idle" | "expanding" | "authenticated";
