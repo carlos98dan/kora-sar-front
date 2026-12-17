@@ -10,10 +10,19 @@ import type { Organization } from "@/modules/organizaciones/interfaces/organizac
 const props = defineProps<{
   organization: Organization;
 }>();
+
+const emit = defineEmits<{
+  select: [];
+}>();
 </script>
 
 <template>
-  <tr class="hover:bg-surface-container-low/50 transition-colors">
+  <tr
+    tabindex="0"
+    class="cursor-pointer hover:bg-surface-container-low/50 transition-colors focus:outline-none focus-visible:bg-primary-tint/40"
+    @click="emit('select')"
+    @keydown.enter="emit('select')"
+  >
     <td class="py-gutter-md px-gutter-lg">
       <div class="flex items-center gap-gutter-md">
         <span class="w-9 h-9 rounded-md bg-primary-tint text-on-primary-tint flex items-center justify-center shrink-0">

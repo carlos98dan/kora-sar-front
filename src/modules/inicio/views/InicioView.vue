@@ -18,6 +18,12 @@ const fullName = computed(() =>
     : "",
 );
 
+const greeting = computed(() =>
+  authStore.isImpersonating
+    ? `Bienvenida a ${authStore.impersonatedOrganization}`
+    : `Bienvenida, ${fullName.value}`,
+);
+
 const launcherItems = computed(() =>
   MODULE_LAUNCHER_ITEMS.filter(
     (item) => authStore.currentUser && item.roles.includes(authStore.currentUser.role),
@@ -35,7 +41,7 @@ onMounted(() => {
 
 <template>
   <div class="mx-auto max-w-6xl p-section flex flex-col gap-section">
-    <WelcomeHeading :full-name="fullName" />
+    <WelcomeHeading :greeting="greeting" />
 
     <section aria-label="Resumen operativo del día" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
       <p v-if="inicioStore.isLoading" class="font-body text-body-md text-on-surface-variant md:col-span-3">

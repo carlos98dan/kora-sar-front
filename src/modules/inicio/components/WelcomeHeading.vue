@@ -2,7 +2,7 @@
 import { RouterLink } from "vue-router";
 import MaterialIcon from "@/shared/components/icon/MaterialIcon.vue";
 
-defineProps<{ fullName: string }>();
+defineProps<{ greeting: string }>();
 </script>
 
 <template>
@@ -13,7 +13,7 @@ defineProps<{ fullName: string }>();
         <span>Sesión activa</span>
       </span>
       <h1 class="font-headline text-headline-lg text-on-surface text-balance">
-        Bienvenida, {{ fullName }}
+        {{ greeting }}
       </h1>
       <p class="font-body text-body-md text-on-surface-variant text-pretty">
         Selecciona el módulo al que deseas ingresar o revisa el estado operativo antes de iniciar tu jornada.

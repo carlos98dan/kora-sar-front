@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { login, requestPasswordReset } from "@/modules/login/services/auth.service";
 import type { AuthUser, LoginCredentials } from "@/modules/login/interfaces/auth.interface";
 import { useToastStore } from "@/stores/toast.store";
@@ -9,6 +9,9 @@ const SESSION_STORAGE_KEY = "kora-session";
 interface StoredSession {
   token: string;
   user: AuthUser;
+  originalUser: AuthUser | null;
+  impersonatedOrganization: string | null;
+  remember: boolean;
 }
 
 const readStoredSession = (): StoredSession | null => {
@@ -27,11 +30,11 @@ const readStoredSession = (): StoredSession | null => {
   return null;
 };
 
-const writeStoredSession = (session: StoredSession, remember: boolean): void => {
+const writeStoredSession = (session: StoredSession): void => {
   clearStoredSession();
 
   try {
-    const storage = remember ? localStorage : sessionStorage;
+    const storage = session.remember ? localStorage : sessionStorage;
     storage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
   } catch {
     // Sin almacenamiento la sesión solo dura hasta recargar
@@ -53,7 +56,28 @@ export const useAuthStore = defineStore("auth", () => {
 
   const token = ref<string | null>(storedSession?.token ?? null);
   const currentUser = ref<AuthUser | null>(storedSession?.user ?? null);
+  const originalUser = ref<AuthUser | null>(storedSession?.originalUser ?? null);
+  const impersonatedOrganization = ref<string | null>(storedSession?.impersonatedOrganization ?? null);
+  const rememberSession = ref<boolean>(storedSession?.remember ?? false);
   const isLoading = ref(false);
+
+  const isImpersonating = computed(() => originalUser.value !== null);
+  const isReadOnly = computed(() => isImpersonating.value);
+
+  const persistSession = (): void => {
+    if (!token.value || !currentUser.value) {
+      clearStoredSession();
+      return;
+    }
+
+    writeStoredSession({
+      token: token.value,
+      user: currentUser.value,
+      originalUser: originalUser.value,
+      impersonatedOrganization: impersonatedOrganization.value,
+      remember: rememberSession.value,
+    });
+  };
 
   const showLoginError = (): void => {
     useToastStore().show({
@@ -84,10 +108,10 @@ export const useAuthStore = defineStore("auth", () => {
 
       token.value = response.data.token;
       currentUser.value = response.data.user;
-      writeStoredSession(
-        { token: response.data.token, user: response.data.user },
-        credentials.rememberSession,
-      );
+      originalUser.value = null;
+      impersonatedOrganization.value = null;
+      rememberSession.value = credentials.rememberSession;
+      persistSession();
       return true;
     } catch {
       showLoginError();
@@ -122,9 +146,35 @@ export const useAuthStore = defineStore("auth", () => {
     }
   };
 
+  /* El super administrador conserva su identidad y ve el contexto de la organización en solo lectura. */
+  const startImpersonation = (organizationId: string, organizationName: string): void => {
+    if (!currentUser.value || currentUser.value.role !== "super_admin") {
+      return;
+    }
+
+    originalUser.value = currentUser.value;
+    currentUser.value = { ...currentUser.value, role: "admin", organizationId };
+    impersonatedOrganization.value = organizationName;
+    persistSession();
+  };
+
+  /* Regresa a la sesión original del super administrador. */
+  const stopImpersonation = (): void => {
+    if (!originalUser.value) {
+      return;
+    }
+
+    currentUser.value = originalUser.value;
+    originalUser.value = null;
+    impersonatedOrganization.value = null;
+    persistSession();
+  };
+
   const logout = (): void => {
     token.value = null;
     currentUser.value = null;
+    originalUser.value = null;
+    impersonatedOrganization.value = null;
     clearStoredSession();
   };
 
@@ -132,8 +182,13 @@ export const useAuthStore = defineStore("auth", () => {
     token,
     currentUser,
     isLoading,
+    isImpersonating,
+    isReadOnly,
+    impersonatedOrganization,
     loginUser,
     sendPasswordReset,
+    startImpersonation,
+    stopImpersonation,
     logout,
   };
 });
