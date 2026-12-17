@@ -1,26 +1,27 @@
-import type { ModuleLauncherItem } from "@/modules/inicio/interfaces/inicio.interface";
-import type { StatCardItem } from "@/shared/interfaces/stat-card.interface";
+import type {
+  ModuleLauncherItem,
+  SummaryStatDefinition,
+} from "@/modules/inicio/interfaces/inicio.interface";
 
-/* Valores de ejemplo del diseño; reemplazar cuando existan los datos reales. */
-export const SUMMARY_STATS: StatCardItem[] = [
+export const SUMMARY_STAT_DEFINITIONS: SummaryStatDefinition[] = [
   {
+    key: "reservasActivas",
     label: "Reservas activas hoy",
-    value: "14",
-    detail: "3 sesiones en curso en este momento",
+    detail: "Sesiones en curso en este momento",
     icon: "event_available",
     tone: "primary",
   },
   {
+    key: "recursosDisponibles",
     label: "Recursos disponibles",
-    value: "28 / 34",
-    detail: "82.4% de disponibilidad operativa",
+    detail: "Disponibilidad operativa actual",
     icon: "check_circle",
     tone: "success",
   },
   {
+    key: "solicitudesPendientes",
     label: "Solicitudes por revisar",
-    value: "2",
-    detail: "Pendientes de aprobación en salas",
+    detail: "Pendientes de aprobación",
     icon: "pending_actions",
     tone: "warning",
   },

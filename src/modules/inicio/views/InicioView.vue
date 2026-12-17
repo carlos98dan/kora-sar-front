@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 import { RouterLink } from "vue-router";
 import { useAuthStore } from "@/modules/login/stores/auth.store";
-import { MODULE_LAUNCHER_ITEMS, SUMMARY_STATS } from "@/modules/inicio/constants/inicio";
+import { MODULE_LAUNCHER_ITEMS } from "@/modules/inicio/constants/inicio";
+import { useInicioStore } from "@/modules/inicio/stores/inicio.store";
 import ModuleLauncherCard from "@/modules/inicio/components/ModuleLauncherCard.vue";
 import WelcomeHeading from "@/modules/inicio/components/WelcomeHeading.vue";
 import AppStatCard from "@/shared/components/stat-card/AppStatCard.vue";
 import MaterialIcon from "@/shared/components/icon/MaterialIcon.vue";
 
 const authStore = useAuthStore();
+const inicioStore = useInicioStore();
 
 const fullName = computed(() =>
   authStore.currentUser
@@ -21,6 +23,14 @@ const launcherItems = computed(() =>
     (item) => authStore.currentUser && item.roles.includes(authStore.currentUser.role),
   ),
 );
+
+onMounted(() => {
+  const organizationId = authStore.currentUser?.organizationId;
+
+  if (organizationId) {
+    inicioStore.loadDashboard(organizationId);
+  }
+});
 </script>
 
 <template>
@@ -28,7 +38,12 @@ const launcherItems = computed(() =>
     <WelcomeHeading :full-name="fullName" />
 
     <section aria-label="Resumen operativo del día" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-      <AppStatCard v-for="stat in SUMMARY_STATS" :key="stat.label" :item="stat" />
+      <p v-if="inicioStore.isLoading" class="font-body text-body-md text-on-surface-variant md:col-span-3">
+        Cargando indicadores...
+      </p>
+      <template v-else>
+        <AppStatCard v-for="stat in inicioStore.summaryStats" :key="stat.label" :item="stat" />
+      </template>
     </section>
 
     <section aria-label="Módulos del sistema" class="flex flex-col gap-gutter-lg">
