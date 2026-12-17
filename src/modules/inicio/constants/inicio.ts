@@ -33,6 +33,7 @@ export const MODULE_LAUNCHER_ITEMS: ModuleLauncherItem[] = [
     icon: "calendar_month",
     to: "/calendario",
     tone: "primary",
+    roles: ["admin", "user"],
   },
   {
     title: "Reservas",
@@ -40,6 +41,7 @@ export const MODULE_LAUNCHER_ITEMS: ModuleLauncherItem[] = [
     icon: "event_available",
     to: "/reservas",
     tone: "primary",
+    roles: ["admin", "user"],
   },
   {
     title: "Recursos",
@@ -47,6 +49,7 @@ export const MODULE_LAUNCHER_ITEMS: ModuleLauncherItem[] = [
     icon: "category",
     to: "/recursos",
     tone: "primary",
+    roles: ["admin"],
   },
   {
     title: "Tipos de recurso",
@@ -54,6 +57,7 @@ export const MODULE_LAUNCHER_ITEMS: ModuleLauncherItem[] = [
     icon: "tune",
     to: "/tipos-recurso",
     tone: "secondary",
+    roles: ["admin"],
   },
   {
     title: "Usuarios y roles",
@@ -61,6 +65,7 @@ export const MODULE_LAUNCHER_ITEMS: ModuleLauncherItem[] = [
     icon: "group",
     to: "/usuarios-roles",
     tone: "secondary",
+    roles: ["admin"],
   },
   {
     title: "Reportes",
@@ -68,5 +73,6 @@ export const MODULE_LAUNCHER_ITEMS: ModuleLauncherItem[] = [
     icon: "bar_chart",
     to: "/reportes",
     tone: "secondary",
+    roles: ["admin"],
   },
 ];

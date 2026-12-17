@@ -15,6 +15,12 @@ const fullName = computed(() =>
     ? `${authStore.currentUser.firstName} ${authStore.currentUser.lastName}`
     : "",
 );
+
+const launcherItems = computed(() =>
+  MODULE_LAUNCHER_ITEMS.filter(
+    (item) => authStore.currentUser && item.roles.includes(authStore.currentUser.role),
+  ),
+);
 </script>
 
 <template>
@@ -32,7 +38,7 @@ const fullName = computed(() =>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-        <ModuleLauncherCard v-for="item in MODULE_LAUNCHER_ITEMS" :key="item.to" :item="item" />
+        <ModuleLauncherCard v-for="item in launcherItems" :key="item.to" :item="item" />
       </div>
     </section>
 

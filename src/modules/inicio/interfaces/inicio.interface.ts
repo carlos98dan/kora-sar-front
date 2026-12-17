@@ -1,3 +1,5 @@
+import type { UserRole } from "@/shared/interfaces/role.interface";
+
 export type LauncherTone = "primary" | "secondary";
 
 export interface ModuleLauncherItem {
@@ -6,4 +8,5 @@ export interface ModuleLauncherItem {
   icon: string;
   to: string;
   tone: LauncherTone;
+  roles: UserRole[];
 }
