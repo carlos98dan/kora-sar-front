@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { RouterView } from "vue-router";
+import AppToastContainer from "@/shared/components/toast/AppToastContainer.vue";
 </script>
 
 <template>
-  <HelloWorld />
+  <RouterView />
+  <AppToastContainer position="top-center" />
 </template>
