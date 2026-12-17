@@ -8,26 +8,37 @@ const props = defineProps<{
   subtitle: string;
   homeTo: string;
   items: NavigationItem[];
+  isOpen: boolean;
 }>();
 
 const emit = defineEmits<{
   logout: [];
+  close: [];
 }>();
 
 const { isDark, toggleTheme } = useTheme();
 
 const itemBaseClasses =
   "w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change";
+
+const handleNavigate = (navigate: (event: MouseEvent) => void, event: MouseEvent): void => {
+  navigate(event);
+  emit("close");
+};
 </script>
 
 <template>
   <aside
-    class="w-60 shrink-0 sticky top-0 h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-xl"
+    :class="[
+      'fixed inset-y-0 left-0 z-50 w-60 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-xl transition-[translate] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] md:sticky md:top-0 md:z-auto md:h-screen md:shrink-0 md:translate-x-0',
+      props.isOpen ? 'translate-x-0' : '-translate-x-full',
+    ]"
   >
     <div class="flex flex-col gap-section">
       <RouterLink
         :to="props.homeTo"
         class="flex items-center gap-gutter-md px-gutter-sm rounded-md cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
+        @click="emit('close')"
       >
         <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
           <MaterialIcon name="calendar_view_week" size="18px" />
@@ -50,7 +61,7 @@ const itemBaseClasses =
                   : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface',
               ]"
               :aria-current="isActive ? 'page' : undefined"
-              @click="navigate"
+              @click="handleNavigate(navigate, $event)"
             >
               <MaterialIcon :name="item.icon" size="18px" :filled="isActive" />
               <span>{{ item.label }}</span>
