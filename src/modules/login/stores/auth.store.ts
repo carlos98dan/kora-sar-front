@@ -4,9 +4,55 @@ import { login, requestPasswordReset } from "@/modules/login/services/auth.servi
 import type { AuthUser, LoginCredentials } from "@/modules/login/interfaces/auth.interface";
 import { useToastStore } from "@/stores/toast.store";
 
+const SESSION_STORAGE_KEY = "kora-session";
+
+interface StoredSession {
+  token: string;
+  user: AuthUser;
+}
+
+const readStoredSession = (): StoredSession | null => {
+  for (const storage of [localStorage, sessionStorage]) {
+    try {
+      const raw = storage.getItem(SESSION_STORAGE_KEY);
+
+      if (raw) {
+        return JSON.parse(raw) as StoredSession;
+      }
+    } catch {
+      // Almacenamiento no disponible o dato corrupto: se trata como sin sesión
+    }
+  }
+
+  return null;
+};
+
+const writeStoredSession = (session: StoredSession, remember: boolean): void => {
+  clearStoredSession();
+
+  try {
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+  } catch {
+    // Sin almacenamiento la sesión solo dura hasta recargar
+  }
+};
+
+const clearStoredSession = (): void => {
+  for (const storage of [localStorage, sessionStorage]) {
+    try {
+      storage.removeItem(SESSION_STORAGE_KEY);
+    } catch {
+      // Almacenamiento no disponible: nada que limpiar
+    }
+  }
+};
+
 export const useAuthStore = defineStore("auth", () => {
-  const token = ref<string | null>(null);
-  const currentUser = ref<AuthUser | null>(null);
+  const storedSession = readStoredSession();
+
+  const token = ref<string | null>(storedSession?.token ?? null);
+  const currentUser = ref<AuthUser | null>(storedSession?.user ?? null);
   const isLoading = ref(false);
 
   const showLoginError = (): void => {
@@ -38,6 +84,10 @@ export const useAuthStore = defineStore("auth", () => {
 
       token.value = response.data.token;
       currentUser.value = response.data.user;
+      writeStoredSession(
+        { token: response.data.token, user: response.data.user },
+        credentials.rememberSession,
+      );
       return true;
     } catch {
       showLoginError();
@@ -75,6 +125,7 @@ export const useAuthStore = defineStore("auth", () => {
   const logout = (): void => {
     token.value = null;
     currentUser.value = null;
+    clearStoredSession();
   };
 
   return {
