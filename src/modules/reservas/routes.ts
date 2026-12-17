@@ -6,4 +6,9 @@ export const reservasRoutes: RouteRecordRaw[] = [
     name: "reservas",
     component: () => import("@/modules/reservas/views/ReservasView.vue"),
   },
+  {
+    path: "/reservas/:id",
+    name: "reserva-detalle",
+    component: () => import("@/modules/reservas/views/ReservaDetalleView.vue"),
+  },
 ];
