@@ -20,6 +20,15 @@ const router = useRouter();
 const authStore = useAuthStore();
 
 const mode = ref<AuthMode>("login");
+const resetEmail = ref("");
+
+const handleResetPassword = async (email: string): Promise<void> => {
+  const isSent = await authStore.sendPasswordReset(email);
+
+  if (isSent) {
+    resetEmail.value = "";
+  }
+};
 const stage = ref<AuthStage>("idle");
 const welcomeName = computed(() => authStore.currentUser?.firstName ?? "");
 const pendingTimeouts: number[] = [];
@@ -129,9 +138,8 @@ onUnmounted(() => {
 
         <ForgotPasswordForm
           :is-loading="authStore.isLoading"
-          :is-sent="authStore.isResetSent"
-          :error-message="authStore.resetError"
-          @submit="authStore.sendPasswordReset"
+          v-model="resetEmail"
+          @submit="handleResetPassword"
         />
       </div>
 

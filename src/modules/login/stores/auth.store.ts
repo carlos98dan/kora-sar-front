@@ -8,8 +8,6 @@ export const useAuthStore = defineStore("auth", () => {
   const token = ref<string | null>(null);
   const currentUser = ref<AuthUser | null>(null);
   const isLoading = ref(false);
-  const resetError = ref<string | null>(null);
-  const isResetSent = ref(false);
 
   const loginUser = async (credentials: LoginCredentials): Promise<boolean> => {
     const toastStore = useToastStore();
@@ -32,16 +30,24 @@ export const useAuthStore = defineStore("auth", () => {
     }
   };
 
-  const sendPasswordReset = async (email: string): Promise<void> => {
+  const sendPasswordReset = async (email: string): Promise<boolean> => {
     isLoading.value = true;
-    resetError.value = null;
-    isResetSent.value = false;
 
     try {
       await requestPasswordReset({ email });
-      isResetSent.value = true;
+      useToastStore().show({
+        variant: "success",
+        title: "Enlace enviado",
+        message: "Revisa tu bandeja de entrada para continuar con el cambio de contraseña.",
+      });
+      return true;
     } catch {
-      resetError.value = "No fue posible enviar el enlace. Inténtalo de nuevo.";
+      useToastStore().show({
+        variant: "error",
+        title: "Error al enviar el enlace",
+        message: "No fue posible enviar el enlace. Inténtalo de nuevo.",
+      });
+      return false;
     } finally {
       isLoading.value = false;
     }
@@ -56,8 +62,6 @@ export const useAuthStore = defineStore("auth", () => {
     token,
     currentUser,
     isLoading,
-    resetError,
-    isResetSent,
     loginUser,
     sendPasswordReset,
     logout,
