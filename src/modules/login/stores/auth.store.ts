@@ -9,21 +9,38 @@ export const useAuthStore = defineStore("auth", () => {
   const currentUser = ref<AuthUser | null>(null);
   const isLoading = ref(false);
 
+  const showLoginError = (): void => {
+    useToastStore().show({
+      variant: "error",
+      title: "Error al iniciar sesión",
+      message: "No fue posible iniciar sesión. Verifica tus datos e inténtalo de nuevo.",
+    });
+  };
+
+  const showResetError = (): void => {
+    useToastStore().show({
+      variant: "error",
+      title: "Error al enviar el enlace",
+      message: "No fue posible enviar el enlace. Inténtalo de nuevo.",
+    });
+  };
+
   const loginUser = async (credentials: LoginCredentials): Promise<boolean> => {
-    const toastStore = useToastStore();
     isLoading.value = true;
 
     try {
       const response = await login(credentials);
-      token.value = response.token;
-      currentUser.value = response.user;
+
+      if (response.status === "error" || !response.data) {
+        showLoginError();
+        return false;
+      }
+
+      token.value = response.data.token;
+      currentUser.value = response.data.user;
       return true;
     } catch {
-      toastStore.show({
-        variant: "error",
-        title: "Error al iniciar sesión",
-        message: "No fue posible iniciar sesión. Verifica tus datos e inténtalo de nuevo.",
-      });
+      showLoginError();
       return false;
     } finally {
       isLoading.value = false;
@@ -34,7 +51,13 @@ export const useAuthStore = defineStore("auth", () => {
     isLoading.value = true;
 
     try {
-      await requestPasswordReset({ email });
+      const response = await requestPasswordReset({ email });
+
+      if (response.status === "error") {
+        showResetError();
+        return false;
+      }
+
       useToastStore().show({
         variant: "success",
         title: "Enlace enviado",
@@ -42,11 +65,7 @@ export const useAuthStore = defineStore("auth", () => {
       });
       return true;
     } catch {
-      useToastStore().show({
-        variant: "error",
-        title: "Error al enviar el enlace",
-        message: "No fue posible enviar el enlace. Inténtalo de nuevo.",
-      });
+      showResetError();
       return false;
     } finally {
       isLoading.value = false;

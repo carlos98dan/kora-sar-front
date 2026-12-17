@@ -1,18 +1,24 @@
-[
-  {
-    "organizationId": "colegio-horizonte",
-    "values": {
-      "reservasActivas": "9",
-      "recursosDisponibles": "12 / 15",
-      "solicitudesPendientes": "4"
+{
+  "status": "success",
+  "message": "Indicadores obtenidos correctamente",
+  "data": [
+    {
+      "organizationId": "colegio-horizonte",
+      "values": {
+        "reservasActivas": "9",
+        "recursosDisponibles": "12 / 15",
+        "solicitudesPendientes": "4"
+      }
+    },
+    {
+      "organizationId": "andes-deportivo",
+      "values": {
+        "reservasActivas": "22",
+        "recursosDisponibles": "40 / 48",
+        "solicitudesPendientes": "1"
+      }
     }
-  },
-  {
-    "organizationId": "andes-deportivo",
-    "values": {
-      "reservasActivas": "22",
-      "recursosDisponibles": "40 / 48",
-      "solicitudesPendientes": "1"
-    }
-  }
-]
+  ],
+  "meta": null,
+  "errors": null
+}
