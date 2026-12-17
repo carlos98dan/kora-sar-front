@@ -32,6 +32,10 @@
   --color-on-surface-variant: var(--on-surface-variant);
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -114,6 +118,10 @@
   --on-surface-variant: #3f484a;
   --outline: #6f797a;
   --outline-variant: #d5dcdd;
+  --secondary-container: #cbe4e9;
+  --on-secondary-container: #1d3438;
+  --warning-container: #ffecd6;
+  --on-warning-container: #4d2c00;
 
   color-scheme: light;
 }
@@ -139,6 +147,10 @@
   --on-surface-variant: #bfc8ca;
   --outline: #899294;
   --outline-variant: #3f484a;
+  --secondary-container: #364d51;
+  --on-secondary-container: #cee7ec;
+  --warning-container: #4d2c00;
+  --on-warning-container: #ffecd6;
 
   color-scheme: dark;
 }
