@@ -31,7 +31,7 @@ const itemBaseClasses =
 
       <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-xs">
         <template v-for="item in SIDEBAR_NAVIGATION" :key="item.label">
-          <RouterLink v-if="item.to" v-slot="{ href, navigate, isActive }" :to="item.to" custom>
+          <RouterLink v-slot="{ href, navigate, isActive }" :to="item.to" custom>
             <a
               :href="href"
               :class="[
@@ -47,15 +47,6 @@ const itemBaseClasses =
               <span>{{ item.label }}</span>
             </a>
           </RouterLink>
-
-          <span
-            v-else
-            aria-disabled="true"
-            :class="[itemBaseClasses, 'text-on-surface-variant opacity-50 cursor-default']"
-          >
-            <MaterialIcon :name="item.icon" size="18px" />
-            <span>{{ item.label }}</span>
-          </span>
         </template>
       </nav>
     </div>
