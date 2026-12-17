@@ -1,0 +1,28 @@
+{
+  "status": "success",
+  "message": "Organizaciones obtenidas correctamente",
+  "data": [
+    {
+      "id": "colegio-horizonte",
+      "name": "Colegio Horizonte",
+      "domain": "horizonte.korasar.co",
+      "adminName": "Valeria Ortiz",
+      "adminEmail": "valeria.ortiz@colegiohorizonte.co",
+      "usersCount": 14,
+      "reservationsThisMonth": 180,
+      "status": "active"
+    },
+    {
+      "id": "andes-deportivo",
+      "name": "Andes Deportivo",
+      "domain": "andes.korasar.co",
+      "adminName": "Daniel Herrera",
+      "adminEmail": "daniel.herrera@andesdeportivo.co",
+      "usersCount": 10,
+      "reservationsThisMonth": 232,
+      "status": "trial"
+    }
+  ],
+  "meta": null,
+  "errors": null
+}
