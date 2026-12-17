@@ -20,6 +20,8 @@
   --color-on-primary-tint: var(--on-primary-tint);
   --color-success-container: var(--success-container);
   --color-on-success-container: var(--on-success-container);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-error: var(--error);
   --color-error-container: var(--error-container);
   --color-on-error-container: var(--on-error-container);
@@ -92,6 +94,15 @@
   --text-label-md--letter-spacing: 0.2px;
   --text-label-md--font-weight: 500;
 
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 500;
+
   --text-mono-sm: 11px;
   --text-mono-sm--line-height: 14px;
   --text-mono-sm--font-weight: 500;
@@ -104,6 +115,8 @@
   --on-primary-hover: #ffffff;
   --primary-tint: #e3f2f4;
   --on-primary-tint: #00363d;
+  --success: #1b6b46;
+  --warning: #9a5b00;
   --success-container: #d3f3e1;
   --on-success-container: #0b3d26;
   --error: #ba1a1a;
