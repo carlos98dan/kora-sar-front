@@ -1,3 +1,4 @@
+
 # CLAUDE.md
 
 ## 1. Descripción del proyecto
@@ -92,19 +93,19 @@ Reglas:
 
 Utilizar las siguientes convenciones:
 
-| Elemento        | Convención        | Ejemplo               |
-| --------------- | ----------------- | --------------------- |
-| Componentes Vue | PascalCase        | `UserForm.vue`        |
-| Vistas          | PascalCase        | `ClientesView.vue`    |
-| Composables     | camelCase con use | `useClientes.ts`      |
-| Stores          | camelCase         | `clientes.store.ts`   |
-| Servicios       | camelCase         | `clientes.service.ts` |
-| Interfaces      | PascalCase        | `Cliente`             |
-| Types           | PascalCase        | `ClienteStatus`       |
-| Constantes      | UPPER_SNAKE_CASE  | `API_URL`             |
-| Funciones       | camelCase         | `getClientes`         |
-| Variables       | camelCase         | `clienteActual`       |
-| Carpetas        | kebab-case        | `user-profile`        |
+| Elemento | Convención | Ejemplo |
+|---|---|---|
+| Componentes Vue | PascalCase | `UserForm.vue` |
+| Vistas | PascalCase | `ClientesView.vue` |
+| Composables | camelCase con use | `useClientes.ts` |
+| Stores | camelCase | `clientes.store.ts` |
+| Servicios | camelCase | `clientes.service.ts` |
+| Interfaces | PascalCase | `Cliente` |
+| Types | PascalCase | `ClienteStatus` |
+| Constantes | UPPER_SNAKE_CASE | `API_URL` |
+| Funciones | camelCase | `getClientes` |
+| Variables | camelCase | `clienteActual` |
+| Carpetas | kebab-case | `user-profile` |
 
 Los nombres deben ser descriptivos y representar claramente su responsabilidad.
 
@@ -195,7 +196,206 @@ export const getClientes = () => {
 };
 ```
 
-## 10. Tailwind CSS
+## 10. Estándar de respuestas de la API
+
+Todas las respuestas JSON del backend deben seguir una estructura estandarizada para mantener consistencia en el consumo de información desde el frontend.
+
+### Estructura general
+
+```json
+{
+  "status": "success",
+  "message": "Operación realizada correctamente",
+  "data": null,
+  "meta": null,
+  "errors": null
+}
+```
+
+### Propiedades
+
+| Propiedad | Tipo | Descripción |
+|---|---|---|
+| `status` | string | Estado de la operación: `success` o `error`. |
+| `message` | string | Mensaje descriptivo de la operación. |
+| `data` | object / array / null | Información devuelta por el endpoint. |
+| `meta` | object / null | Información adicional, como paginación y totales. |
+| `errors` | array / null | Detalles de errores de validación o procesamiento. |
+
+### Respuesta exitosa
+
+```json
+{
+  "status": "success",
+  "message": "Cliente encontrado correctamente",
+  "data": {
+    "id": 1,
+    "name": "Carlos",
+    "email": "carlos@example.com"
+  },
+  "meta": null,
+  "errors": null
+}
+```
+
+### Respuesta exitosa con múltiples registros
+
+```json
+{
+  "status": "success",
+  "message": "Clientes obtenidos correctamente",
+  "data": [
+    {
+      "id": 1,
+      "name": "Carlos"
+    },
+    {
+      "id": 2,
+      "name": "Daniel"
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "total": 50,
+      "per_page": 10,
+      "current_page": 1,
+      "last_page": 5,
+      "from": 1,
+      "to": 10
+    }
+  },
+  "errors": null
+}
+```
+
+### Respuesta de error
+
+```json
+{
+  "status": "error",
+  "message": "Error de validación",
+  "data": null,
+  "meta": null,
+  "errors": [
+    {
+      "field": "email",
+      "message": "El correo electrónico es obligatorio"
+    },
+    {
+      "field": "password",
+      "message": "La contraseña debe tener mínimo 8 caracteres"
+    }
+  ]
+}
+```
+
+### Respuesta sin contenido
+
+Para operaciones exitosas que no necesitan devolver información:
+
+```json
+{
+  "status": "success",
+  "message": "Cliente eliminado correctamente",
+  "data": null,
+  "meta": null,
+  "errors": null
+}
+```
+
+### Convenciones obligatorias
+
+- Mantener las mismas propiedades en todas las respuestas JSON.
+- Utilizar `null` cuando una propiedad no tenga información.
+- `data` debe contener exclusivamente la información principal de la operación.
+- `meta` debe contener información complementaria, como paginación, totales o metadatos.
+- `errors` debe contener los detalles de los errores cuando corresponda.
+- Los mensajes deben ser descriptivos y comprensibles.
+- No utilizar `status` para reemplazar los códigos HTTP.
+- No incluir información sensible en mensajes o detalles de errores.
+- Las respuestas HTTP `204 No Content` deben estar vacías y no incluir JSON.
+
+### Códigos HTTP
+
+Utilizar los códigos HTTP correspondientes a cada operación:
+
+| Código | Descripción |
+|---|---|
+| 200 | Operación exitosa. |
+| 201 | Recurso creado correctamente. |
+| 204 | Operación exitosa sin contenido. |
+| 400 | Solicitud incorrecta. |
+| 401 | Usuario no autenticado. |
+| 403 | Usuario sin permisos. |
+| 404 | Recurso no encontrado. |
+| 409 | Conflicto de información. |
+| 422 | Error de validación. |
+| 500 | Error interno del servidor. |
+
+### Interfaces TypeScript
+
+La estructura debe estar tipada mediante interfaces reutilizables.
+
+Ubicación recomendada: `src/shared/interfaces/api-response.interface.ts`
+
+```ts
+export interface ApiResponse<T> {
+  status: "success" | "error";
+  message: string;
+  data: T | null;
+  meta: ApiMeta | null;
+  errors: ApiError[] | null;
+}
+
+export interface ApiMeta {
+  pagination?: {
+    total: number;
+    per_page: number;
+    current_page: number;
+    last_page: number;
+    from: number | null;
+    to: number | null;
+  };
+}
+
+export interface ApiError {
+  field: string | null;
+  message: string;
+}
+```
+
+### Consumo desde los servicios
+
+Los servicios deben utilizar la interfaz genérica `ApiResponse<T>` para tipar las respuestas.
+
+Ejemplo:
+
+```ts
+// modules/clientes/services/clientes.service.ts
+
+import api from "@/services/api";
+import type { ApiResponse } from "@/shared/interfaces/api-response.interface";
+
+export interface Cliente {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export const getClientes = () => {
+  return api.get<ApiResponse<Cliente[]>>("/clientes");
+};
+```
+
+Para acceder a la información:
+
+```ts
+const response = await getClientes();
+
+const clientes = response.data.data;
+```
+
+## 11. Tailwind CSS
 
 - Utilizar Tailwind CSS para los estilos.
 - Evitar CSS personalizado cuando Tailwind resuelva adecuadamente la necesidad.
@@ -204,7 +404,7 @@ export const getClientes = () => {
 - Los estilos reutilizables deben encapsularse en componentes cuando corresponda.
 - No introducir librerías de estilos adicionales sin justificación.
 
-## 11. Rutas
+## 12. Rutas
 
 - Cada módulo debe definir sus rutas en su propio archivo `routes.ts`.
 - El router principal debe encargarse de importar y registrar las rutas de los módulos.
@@ -212,7 +412,7 @@ export const getClientes = () => {
 - Utilizar nombres descriptivos para las rutas.
 - Mantener los layouts separados de las vistas funcionales.
 
-## 12. Manejo de errores
+## 13. Manejo de errores
 
 - Manejar errores de peticiones HTTP.
 - Evitar bloques de código redundantes para manejar errores.
@@ -220,8 +420,12 @@ export const getClientes = () => {
 - No ocultar errores inesperadamente.
 - No mostrar información sensible en consola.
 - Evitar duplicar lógica de manejo de errores en diferentes componentes.
+- Diferenciar los errores HTTP de los errores de ejecución del frontend.
+- Utilizar la propiedad `errors` para identificar errores específicos de validación.
+- Utilizar la propiedad `message` para mostrar mensajes generales cuando corresponda.
+- Centralizar el manejo de errores HTTP comunes cuando sea conveniente mediante interceptores de Axios.
 
-## 13. Convención de commits
+## 14. Convención de commits
 
 Utilizar Conventional Commits.
 
@@ -233,19 +437,19 @@ Estructura:
 
 Tipos permitidos:
 
-| Tipo     | Uso                          |
-| -------- | ---------------------------- |
-| feat     | Nueva funcionalidad          |
-| fix      | Corrección de errores        |
-| refactor | Refactorización              |
-| style    | Cambios de estilos o formato |
-| docs     | Documentación                |
-| test     | Pruebas                      |
-| perf     | Rendimiento                  |
-| build    | Dependencias y compilación   |
-| ci       | Integración continua         |
-| chore    | Mantenimiento                |
-| revert   | Revertir cambios             |
+| Tipo | Uso |
+|---|---|
+| feat | Nueva funcionalidad |
+| fix | Corrección de errores |
+| refactor | Refactorización |
+| style | Cambios de estilos o formato |
+| docs | Documentación |
+| test | Pruebas |
+| perf | Rendimiento |
+| build | Dependencias y compilación |
+| ci | Integración continua |
+| chore | Mantenimiento |
+| revert | Revertir cambios |
 
 Ejemplos:
 
@@ -266,7 +470,7 @@ Reglas:
 - Mantener mensajes breves y descriptivos.
 - Un commit debe representar un cambio lógico.
 
-## 14. Instrucciones para Claude
+## 15. Instrucciones para Claude
 
 Al trabajar en este proyecto:
 
@@ -280,6 +484,9 @@ Al trabajar en este proyecto:
 8. Mantener compatibilidad con TypeScript.
 9. No generar documentación adicional si no se solicita.
 10. Implementar únicamente lo solicitado, evitando cambios fuera del alcance.
+11. Respetar el estándar de respuestas de API al consumir endpoints.
+12. No asumir estructuras de respuesta diferentes a `ApiResponse<T>` sin verificar primero el contrato real del backend.
+13. No duplicar interfaces de respuesta de API en los módulos.
 
 ### Antes de finalizar una tarea
 
@@ -289,7 +496,7 @@ Al trabajar en este proyecto:
 - Ejecutar las comprobaciones disponibles del proyecto cuando corresponda.
 - Informar brevemente qué archivos fueron modificados y qué cambios se realizaron.
 
-## 15. Prioridad de las instrucciones
+## 16. Prioridad de las instrucciones
 
 En caso de conflicto entre instrucciones:
 
