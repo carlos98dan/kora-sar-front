@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import AppModulePlaceholder from "@/shared/components/module-placeholder/AppModulePlaceholder.vue";
+</script>
+
 <template>
-  <div class="min-h-screen bg-surface"></div>
+  <AppModulePlaceholder title="Calendario" />
 </template>
