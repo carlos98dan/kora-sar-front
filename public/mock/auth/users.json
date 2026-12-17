@@ -4,6 +4,23 @@
     "password": "KoraSAR2026",
     "firstName": "Camila",
     "lastName": "Torres",
+    "role": "admin",
     "token": "mock-token-camila-torres"
+  },
+  {
+    "email": "mateo.ruiz@korasar.co",
+    "password": "UserKora2026",
+    "firstName": "Mateo",
+    "lastName": "Ruiz",
+    "role": "user",
+    "token": "mock-token-mateo-ruiz"
+  },
+  {
+    "email": "laura.gomez@korasar.co",
+    "password": "SuperKora2026",
+    "firstName": "Laura",
+    "lastName": "Gómez",
+    "role": "super_admin",
+    "token": "mock-token-laura-gomez"
   }
 ]

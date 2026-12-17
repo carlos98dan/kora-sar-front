@@ -4,9 +4,12 @@ export interface LoginCredentials {
   rememberSession: boolean;
 }
 
+import type { UserRole } from "@/shared/interfaces/role.interface";
+
 export interface AuthUser {
   firstName: string;
   lastName: string;
+  role: UserRole;
 }
 
 export interface LoginResponse {

@@ -2,7 +2,12 @@
 import { RouterLink } from "vue-router";
 import MaterialIcon from "@/shared/components/icon/MaterialIcon.vue";
 import { useTheme } from "@/shared/composables/useTheme";
-import { SIDEBAR_NAVIGATION } from "@/shared/constants/navigation";
+import type { NavigationItem } from "@/shared/interfaces/navigation.interface";
+
+const props = defineProps<{
+  subtitle: string;
+  items: NavigationItem[];
+}>();
 
 const emit = defineEmits<{
   logout: [];
@@ -25,12 +30,12 @@ const itemBaseClasses =
         </div>
         <div class="flex flex-col">
           <span class="font-title text-title-md text-on-surface">Kora SAR</span>
-          <span class="font-body text-body-sm text-on-surface-variant">Gestión de reservas</span>
+          <span class="font-body text-body-sm text-on-surface-variant">{{ props.subtitle }}</span>
         </div>
       </div>
 
       <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-xs">
-        <template v-for="item in SIDEBAR_NAVIGATION" :key="item.label">
+        <template v-for="item in props.items" :key="item.label">
           <RouterLink v-slot="{ href, navigate, isActive }" :to="item.to" custom>
             <a
               :href="href"

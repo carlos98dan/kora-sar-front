@@ -3,3 +3,8 @@ export interface NavigationItem {
   icon: string;
   to: string;
 }
+
+export interface NavigationMenu {
+  subtitle: string;
+  items: NavigationItem[];
+}
