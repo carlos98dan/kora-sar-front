@@ -45,7 +45,7 @@ const playSuccessAnimation = (): void => {
 
   pendingTimeouts.push(
     window.setTimeout(() => {
-      router.push({ name: "calendario" });
+      router.push({ name: "inicio" });
     }, REDIRECT_DELAY_MS),
   );
 };
