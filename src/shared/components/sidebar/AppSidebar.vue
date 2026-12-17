@@ -6,6 +6,7 @@ import type { NavigationItem } from "@/shared/interfaces/navigation.interface";
 
 const props = defineProps<{
   subtitle: string;
+  homeTo: string;
   items: NavigationItem[];
 }>();
 
@@ -24,7 +25,10 @@ const itemBaseClasses =
     class="w-60 shrink-0 sticky top-0 h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-xl"
   >
     <div class="flex flex-col gap-section">
-      <div class="flex items-center gap-gutter-md px-gutter-sm">
+      <RouterLink
+        :to="props.homeTo"
+        class="flex items-center gap-gutter-md px-gutter-sm rounded-md cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
+      >
         <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
           <MaterialIcon name="calendar_view_week" size="18px" />
         </div>
@@ -32,7 +36,7 @@ const itemBaseClasses =
           <span class="font-title text-title-md text-on-surface">Kora SAR</span>
           <span class="font-body text-body-sm text-on-surface-variant">{{ props.subtitle }}</span>
         </div>
-      </div>
+      </RouterLink>
 
       <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-xs">
         <template v-for="item in props.items" :key="item.label">

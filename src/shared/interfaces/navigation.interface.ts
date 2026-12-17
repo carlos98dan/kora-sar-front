@@ -6,5 +6,6 @@ export interface NavigationItem {
 
 export interface NavigationMenu {
   subtitle: string;
+  homeTo: string;
   items: NavigationItem[];
 }

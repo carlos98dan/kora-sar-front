@@ -18,7 +18,12 @@ const handleLogout = (): void => {
 
 <template>
   <div class="min-h-screen flex bg-surface">
-    <AppSidebar :subtitle="menu.subtitle" :items="menu.items" @logout="handleLogout" />
+    <AppSidebar
+      :subtitle="menu.subtitle"
+      :home-to="menu.homeTo"
+      :items="menu.items"
+      @logout="handleLogout"
+    />
 
     <main class="flex-1 min-w-0">
       <RouterView />
