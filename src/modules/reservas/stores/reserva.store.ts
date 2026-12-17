@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import type { Booking, Resource } from "@/shared/interfaces/booking.interface";
 import type { BookingDetail } from "@/shared/interfaces/booking.interface";
-import { getReservasRecord } from "@/modules/reservas/services/reserva.service";
+import { getOrganizationCalendar } from "@/shared/services/calendar.service";
 import { toBookingDetail } from "@/modules/reservas/utils/detail";
 import { useToastStore } from "@/stores/toast.store";
 
@@ -54,7 +54,7 @@ export const useReservaStore = defineStore("reservas", () => {
     isLoading.value = true;
 
     try {
-      const record = await getReservasRecord(organizationId);
+      const record = await getOrganizationCalendar(organizationId);
       resources.value = record.resources;
       bookings.value = record.bookings;
       loadedOrganizationId.value = organizationId;

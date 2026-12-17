@@ -58,3 +58,9 @@ export interface BookingDetail {
   equipment: string[];
   participants: Participant[];
 }
+
+export interface CalendarRecord {
+  organizationId: string;
+  resources: Resource[];
+  bookings: Booking[];
+}

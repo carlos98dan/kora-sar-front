@@ -6,7 +6,7 @@ import type {
   Resource,
   ResourceFilter,
 } from "@/modules/calendario/interfaces/calendario.interface";
-import { getCalendarRecord } from "@/modules/calendario/services/calendario.service";
+import { getOrganizationCalendar } from "@/shared/services/calendar.service";
 import { formatIsoDate, shiftIsoDate, todayIsoDate } from "@/shared/utils/date";
 import { useToastStore } from "@/stores/toast.store";
 
@@ -43,7 +43,7 @@ export const useCalendarioStore = defineStore("calendario", () => {
     isLoading.value = true;
 
     try {
-      const record = await getCalendarRecord(organizationId);
+      const record = await getOrganizationCalendar(organizationId);
       resources.value = record.resources;
       bookings.value = record.bookings;
     } catch {
