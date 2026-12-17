@@ -1,5 +1,6 @@
 import type { BadgeTone } from "@/shared/interfaces/badge.interface";
 import type { OrganizationStatus } from "@/modules/organizaciones/interfaces/organizacion.interface";
+import type { DataTableColumn } from "@/shared/interfaces/data-table.interface";
 import type { StatCardItem, StatTone } from "@/shared/interfaces/stat-card.interface";
 
 export type OrganizationMetricKey = "organizations" | "users" | "reservations";
@@ -39,3 +40,10 @@ export const ORGANIZATION_STATUS_BADGE: Record<OrganizationStatus, { label: stri
 };
 
 export const ORGANIZATION_ICON = "corporate_fare";
+
+export const ORGANIZATION_TABLE_COLUMNS: DataTableColumn[] = [
+  { key: "organization", label: "Organización" },
+  { key: "admin", label: "Administrador" },
+  { key: "users", label: "Usuarios" },
+  { key: "status", label: "Estado" },
+];
