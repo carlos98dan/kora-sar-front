@@ -6,6 +6,6 @@ export const TIMELINE_END_HOUR = 20;
 export const CALENDAR_VIEW_OPTIONS = [
   { value: "dia", label: "Día" },
   { value: "semana", label: "Semana" },
-  { value: "mes", label: "Mes" },
-  { value: "anio", label: "Año" },
+  { value: "mes", label: "Mes", disabled: true },
+  { value: "anio", label: "Año", disabled: true },
 ];

@@ -5,6 +5,9 @@ import { CALENDAR_VIEW_OPTIONS } from "@/modules/calendario/constants/calendario
 
 const props = defineProps<{
   dateLabel: string;
+  subtitle: string;
+  previousLabel: string;
+  nextLabel: string;
 }>();
 
 const emit = defineEmits<{
@@ -19,14 +22,14 @@ const view = defineModel<string>("view", { required: true });
   <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
     <div class="flex flex-col gap-gutter-xs">
       <h1 class="font-headline text-headline-lg text-on-surface text-balance">Calendario de recursos</h1>
-      <p class="font-body text-body-md text-on-surface-variant">Disponibilidad y reservas por franja horaria</p>
+      <p class="font-body text-body-md text-on-surface-variant">{{ props.subtitle }}</p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-gutter-md">
+    <div class="hidden md:flex flex-wrap items-center gap-gutter-md">
       <AppDateStepper
         :label="props.dateLabel"
-        previous-label="Día anterior"
-        next-label="Día siguiente"
+        :previous-label="props.previousLabel"
+        :next-label="props.nextLabel"
         @previous="emit('previous')"
         @next="emit('next')"
       />
